@@ -102,6 +102,7 @@ let musicData = [
         year: 2025,
         cat: "choral",
         subcat: "ttbb",
+        tags: ["ttbb"],
         video: '<iframe width="560" height="315" src="https://www.youtube.com/embed/bfz72TKPpC0?si=AK41WPffoZDAO7BF" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>',
         desc: "“For the Beauty of the Earth” is a TTBB choral piece, based on a Christian hymn of the same name. With my choir, Ragazzi Boys Chorus, I’ve sung two diﬀerent settings of “For the Beauty of the Earth” by other composers, and I was drawn to the lyrics. The structure of the poem has multiple stanzas that all finish with “Lord of all….” Using this structure, I created a build-up throughout the piece, where each verse is diﬀerent or bigger than the previous verse, starting with just one part singing the words, and culminating with every part singing in counterpoint.",
         score: "For the Beauty of the Earth - Full Score_watermarked"
@@ -113,6 +114,7 @@ let musicData = [
         year: 2025,
         cat: "choral",
         subcat: "ssaa",
+        tags: ["ssaa"],
         id: "for-the-beauty-of-the-earth-2"
     },
     {
@@ -121,6 +123,7 @@ let musicData = [
         year: 2025,
         cat: "choral",
         subcat: "satb",
+        tags: ["satb"],
         desc: "“The Lonely Bird” is a piece based on the poem “Twilight” by Pulitzer Prize-winning American poet Sara Teasdale. It symbolizes the feeling of loneliness through the falling spring rain and the repetitious calling of a lonely bird. Through my music, I tried to show the duality of the intense emotion behind the heart’s calling through changing tonality, but also the stagnation of loneliness in the falling rain by staying within a confined tonal space.",
         score: "The Lonely Bird - Full Score_watermarked"
     },
@@ -131,6 +134,7 @@ let musicData = [
         year: 2026,
         cat: "choral",
         subcat: "satb",
+        tags: ["satb"],
         score: "Ave Maria - Full Score_watermarked"
     },
     {
@@ -138,7 +142,8 @@ let musicData = [
         instr: "SATB Choir divisi",
         year: 2024,
         cat: "choral",
-        subcat: "satb"
+        subcat: "satb",
+        tags: ["satb"],
     },
     {
         title: "Human Nature Feels",
@@ -146,6 +151,7 @@ let musicData = [
         year: 2026,
         cat: "choral",
         subcat: "satb",
+        tags: ["satb"],
         score: "Human Nature Feels - Full Score_watermarked"
     },
     {
@@ -155,6 +161,7 @@ let musicData = [
         year: 2025,
         cat: "choral",
         subcat: "ttbb",
+        tags: ["ttbb"],
         desc: "“The Lonely Bird” is a piece based on the poem “Twilight” by Pulitzer Prize-winning American poet Sara Teasdale. It symbolizes the feeling of loneliness through the falling spring rain and the repetitious calling of a lonely bird. Through my music, I tried to show the duality of the intense emotion behind the heart’s calling through changing tonality, but also the stagnation of loneliness in the falling rain by staying within a confined tonal space.",
         score: "The Lonely Bird TTBB - Full Score_watermarked"
     },

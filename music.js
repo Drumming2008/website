@@ -80,10 +80,11 @@ function formatTime(time) {
   return `${time}′,`
 }
 
-for (let i of Object.values(musicData)) {
+for (let [k, i] of Object.entries(musicData)) {
   let piece = document.createElement("li")
 
   let title = document.createElement("div")
+  title.dataset.id = k
   let titleLink = document.createElement("a")
   titleLink.href = "/piece/" + (i.id || i.title.toLowerCase().replaceAll(" ", "-"))
   titleLink.innerHTML = `${i.title}`
@@ -143,48 +144,56 @@ for (let i of document.querySelectorAll("#search-content a")) {
   }
 }
 
-id("no-filter-option").selected = true
-
-let filterChange = true
-
-id("no-filter-option").onclick = e => {
-  e.preventDefault()
-  // filterChange = false
-  for (let i of document.querySelectorAll("#filters > option")) {
-    i.selected = false
+let updateOtherInputs = true
+document.querySelector("#no-filter-option input").onclick = (e = true) => {
+  if (updateOtherInputs) {
+    for (let i of document.querySelectorAll("#filters input")) {
+      i.checked = false
+      i.parentElement.parentElement.style.setProperty("--top", "-40px")
+      
+      document.querySelector(`#inverted-filters .filter-group[data-name=${i.name}]`).style.clipPath = "inset(-40px 0 100% 0 round calc(var(--br) - 2px))"
+    }
   }
-  id("no-filter-option").selected = true
+  updateOtherInputs = true
+}
+
+function getFilterValues() {
+  let values = null
+  for (let i of document.querySelectorAll(".filter-group:not(#inverted-filters .filter-group)")) {
+    for (let j of i.querySelectorAll("input")) {
+      if (j.checked && j.parentElement != id("no-filter-option")) {
+        if (!values) values = []
+        values.push(j.value)
+      }
+    }
+  }
+
+  return values
 }
 
 function search() {
-  // if (id("filters").value == "" && document.querySelectorAll("#filters option:checked").length > 1) {
-  //   id("no-filter-option").selected = true
-  //   for (let i of document.querySelectorAll("filters > option")) {
-  //     i.selected = false
-  //   }
-  // } else if (id("filters").value == "" && document.querySelectorAll("#filters option:checked").length  1) {
-  //   id("no-filter-option").selected = false
+  document.querySelector("#no-filter-option input").checked = false
+  document.querySelector("#inverted-filters .filter-group[data-name='no-filter-option']").style.clipPath = "inset(-40px 0 100% 0 round calc(var(--br) - 2px))"
+  id("no-filter-option").parentElement.style.setProperty("--top", "-40px")
+  // if (!id("search-music").value.trim()) {
+  //   id("music").classList.remove("search")
+  //   id("search-content").style.display = "none"
+  //   id("music-content").style.display = ""
+  //   // document.querySelector("#no-filter-option input").checked = true
+  //   // updateOtherInputs = false
+  //   // document.querySelector("#no-filter-option input").click()
+  //   return
   // }
 
-  id("no-filter-option").selected = false
-
-  if (!id("search-music").value.trim() && !id("filters").value) {
+  if (!getFilterValues() && !id("search-music").value.trim()) {
+    document.querySelector("#no-filter-option input").click()
     id("music").classList.remove("search")
     id("search-content").style.display = "none"
     id("music-content").style.display = ""
-    id("no-filter-option").selected = true
-    return
-  } else {
+  } else if (id("search-music").value.trim() || getFilterValues()) {
     id("music").classList.add("search")
     id("search-content").style.display = "flex"
     id("music-content").style.display = "none"
-
-    let values = {}
-    for (let i of document.querySelectorAll("#filters option:checked")) {
-      if (!values[i.value.split(":")[0]]) values[i.value.split(":")[0]] = []
-
-      values[i.value.split(":")[0]].push(i.value.split(":")[1])
-    }
 
     for (let i of document.querySelectorAll("#search-content > div > a")) {
       i.parentElement.style.display = ""
@@ -192,15 +201,17 @@ function search() {
         i.parentElement.style.display = "none"
       }
 
-      if ([...Object.keys(values)].length > 0) {
-        for (let [k, v] of Object.entries(values)) {
-          let includes = false
-          for (let vv of v) {
-            if (i.parentElement.querySelector(`.${k}`).innerText.includes(vv)) {
-              includes = true 
+      if (getFilterValues()) {
+        for (let filter of getFilterValues()) {
+          let data = musicData[i.parentElement.dataset.id][filter.split(":")[0]]
+          if (filter.split(":")[0] == "tags" && data) {
+            // console.log(data.includes("satb"), !data.includes(filter.split(":")[1]))
+            if (!data.includes(filter.split(":")[1])) i.parentElement.style.display = "none"
+          } else {
+            if (data != filter.split(":")[1]) {
+              i.parentElement.style.display = "none"
             }
           }
-          if (!includes) i.parentElement.style.display = "none"
         }
       }
     }
@@ -243,10 +254,6 @@ id("search-music").oninput = () => {
   search()
 }
 
-id("filters").onchange = () => {
-  if (filterChange) search()
-}
-
 id("music").onscroll = () => {
   let musicControlsPos = id("music-controls").getBoundingClientRect()
   id("music").classList.remove("bordered")
@@ -271,16 +278,56 @@ id("music").onscroll = () => {
 id("filters-button").onclick = () => {
   let height = 0
   for (let i of id("filters").children) {
+    if (id("inverted-filters") == i) continue
     height += i.getBoundingClientRect().height
   }
   id("filters").style.height = height + 1 + "px"
   id("filters").classList.toggle("closed")
   id("filters-button").classList.toggle("closed")
+
+  if (!document.querySelector("#filters :checked")) {
+    document.querySelector("#no-filter-option input").checked = true
+    document.querySelector("#no-filter-option input").click()
+  }
 }
 
 document.addEventListener("click", e => {
   if (e.target != id("filters-button") && !id("filters-button").contains(e.target) && e.target != id("filter") && !id("filters").contains(e.target)) {
     id("filters").classList.add("closed")
-  id("filters-button").classList.add("closed")
+    id("filters-button").classList.add("closed")
   }
 })
+
+for (let i of document.querySelectorAll(".filter-group")) {
+  for (let j of i.querySelectorAll("input")) {
+    j.oninput = () => {
+      search()
+      let jRect = j.getBoundingClientRect(), iRect = i.getBoundingClientRect()
+      i.style.setProperty("--top", (jRect.top - iRect.top) + "px")
+      
+      document.querySelector(`#inverted-filters .filter-group[data-name=${j.name}]`).style.clipPath = `
+        inset(
+          ${jRect.top - iRect.top}px
+          2px
+          calc(100% - ${(jRect.top - iRect.top + 38)}px)
+          2px
+          round calc(var(--br) - 2px)
+        )
+      `
+    }
+  }
+}
+
+let inverted = document.createElement("div")
+inverted.id = "inverted-filters"
+inverted.innerHTML = id("filters").innerHTML
+id("filters").append(inverted)
+
+for (let i of document.querySelectorAll("#inverted-filters input")) {
+  i.parentElement.parentElement.dataset.name = i.name
+  i.remove()
+}
+
+for (let i of document.querySelectorAll("#inverted-filters [id]")) {
+  i.id = ""
+}

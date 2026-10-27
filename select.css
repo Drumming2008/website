@@ -1,6 +1,7 @@
 #filters-wrapper {
     display: flex;
     flex-direction: column;
+    --width: 130px;
 }
 
 #filters-button {
@@ -8,7 +9,7 @@
     font-family: sans-serif-font, sans-serif;
     border: 1px solid var(--color);
     height: 40px;
-    width: 120px;
+    width: var(--width);
     border-radius: var(--br);
     display: flex;
     align-items: center;
@@ -36,22 +37,9 @@
     background: var(--color-bg-1);
 }
 
-/* for browsers that don't support the fancy select */
-select {
-    appearance: none;
-    font-size: inherit;
-    text-align: center;
-    font-family: sans-serif-font, sans-serif;
-    border-radius: 0 0 var(--br) var(--br);
-    border: 1px solid var(--color);
-    border-top: none;
-    width: 120px;
-    flex-shrink: 0;
-}
-
-/* for the fancy select */
-select {
-    appearance: base-select;
+#filters {
+    position: relative;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     justify-content: start;
@@ -62,82 +50,28 @@ select {
     height: 450px;
     background: var(--color-bg);
     clip-path: inset(0 0 0 0);
-}
-
-select.closed:not(:focus-within) {
-    clip-path: inset(0 0 100% 0);
-}
-
-/* select:open {
-    border-bottom: none;
-    height: 41px;
-    border-radius: var(--br) var(--br) 0 0;
-    transition: background 0.1s linear, outline-offset 0.2s ease;
-}
-
-select:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: -1px;
-}
-
-::picker(select) {
-    appearance: base-select;
-    border: none;
-    background: red;
-    background: var(--color-bg);
-    border: 1px solid var(--color);
-    border-top: 0;
-    clip-path: inset(0 0 100% 0);
-    transition: display 0.2s allow-discrete, overlay 0.2s allow-discrete, outline-offset 0.2s ease, clip-path 0.4s var(--bounce);
+    font-family: sans-serif-font, sans-serif;
     border-radius: 0 0 var(--br) var(--br);
+    border: 1px solid var(--color);
+    border-top: none;
+    width: var(--width);
+    flex-shrink: 0;
 }
 
-@keyframes select-appear {
-    from {
-        clip-path: inset(0 0 100% 0);
-    }
-
-    to {
-        clip-path: inset(0 0 0 0);
-    }
+#filters.closed:not(:focus-within) {
+    clip-path: inset(0 0 100% 0);
 }
 
-@keyframes change-select-text {
-    from {
-        transform: translateY(40px);
-    }
-
-    to {
-        transform: translateY(0);
-    }
-}
-
-selectedcontent > * {
-    display: block;
-    animation: change-select-text 0.4s var(--bounce) forwards;
-}
-
-selectedcontent > span > span {
-    display: none;
-}
-
-select:open::picker(select) {
-    animation: select-appear 0.1s cubic-bezier(.62,.16,.48,.89);
-    clip-path: inset(0 0 0 0);
-}
-
-::picker-icon {
-    display: none;
-}
-
-*/
-
-select > hr {
+#filters > hr, #inverted-filters > hr {
     height: 1px;
     background: var(--color);
 }
 
-select > span {
+#inverted-filters > hr {
+    background: transparent;
+}
+
+#filters > span, #inverted-filters > span {
     display: block;
     width: 100%;
     text-align: left;
@@ -145,27 +79,44 @@ select > span {
     padding: 5px 10px;
     cursor: default;
     border-top: 1px solid var(--color);
-} 
+    background: var(--color-bg);
+    z-index: 3;
+}
 
-option {
+#inverted-filters > span {
+    opacity: 0;
+}
+
+#filters label {
     background: transparent;
     outline: none;
     padding: 5px 10px;
     cursor: pointer;
-    transition: background 0.1s linear, outline-offset 0.2s ease;
+    transition: background 0.1s linear, outline-offset 0.2s ease, color 0.1s linear;
     outline-offset: -2px;
     color: var(--color);
     flex-shrink: 0;
-    height: 40px;
+    height: 38px;
+    margin: 2px;
     position: relative;
-    max-width: 118px;
-    width: 100%;
+    width: calc(100% - 4px);
+    border-radius: calc(var(--br) - 2px);
     display: flex;
-    flex-direction: row-reverse;
     justify-content: start;
     align-items: center;
 }
 
+#inverted-filters label {
+    color: var(--color-bg);
+    justify-content: space-between;
+
+}
+
+#filters label > input {
+    appearance: none;
+    height: 38px;
+    width: 0;
+}
 
 ::checkmark {
     content: "";
@@ -177,36 +128,63 @@ option {
     margin-left: auto;
 }
 
-option:last-child {
-    border-radius: 0 0 calc(var(--br) - 1px) calc(var(--br) - 1px);
+.filter-group {
+    position: relative;
+    --top: -40px;
+    overflow: hidden;
+    transition: outline-offset 0.15s ease;
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: var(--br);
 }
 
-option > span {
-    display: block;
+#inverted-filters .filter-group {
+    clip-path: inset(-40px 0 100% 0 round calc(var(--br) - 2px));
 }
 
-option:checked {
-    color: var(--color-bg);
-    background: var(--color-accent);
-    /* justify-content: space-between; */
+.filter-group:has(:focus-visible) {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
 }
 
-option:not(:checked):hover {
+.filter-group::after {
+    content: "";
+    position: absolute;
+    top: var(--top);
+    background: var(--color-bg);
+    height: 38px;
+    aspect-ratio: 1;
+    right: 7px;
+    pointer-events: none;
+    transition: top 0.3s ease;
+    mask-image: url("/images/check_mark.png");
+    mask-size: 1.25rem;
+    mask-position: center;
+    mask-repeat: no-repeat;
+    z-index: 3;
+}
+
+#filters label:not(:has(input:checked)):hover {
     background: var(--color-bg-1);
 }
 
-option:not(:checked):active {
+#filters label:not(:has(input:checked)):active {
     background: var(--color-bg-2);
-}
-
-option:focus-visible {
-    outline: 2px solid var(--color-accent);
-}
-
-option:checked:focus-visible {
-    outline: 2px solid var(--color-bg);
 }
 
 ::-webkit-search-cancel-button {
     display: none;
+}
+
+#inverted-filters {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    pointer-events: none;
+    color: var(--color-bg);
+}
+
+#inverted-filters .filter-group {
+    transition: clip-path 0.3s ease;
+    background: var(--color-accent);
 }
