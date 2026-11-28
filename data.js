@@ -166,6 +166,14 @@ let musicData = [
         score: "The Lonely Bird TTBB - Full Score_watermarked"
     },
     {
+        title: "The Bells",
+        instr: "TTBarBB Choir",
+        year: 2026,
+        cat: "choral",
+        subcat: "ttbb",
+        tags: ["ttbb"]
+    },
+    {
         title: "Reggae for My Baby",
         instr: "Steel Drum Band",
         year: 2025,

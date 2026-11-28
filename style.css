@@ -357,7 +357,7 @@ section.low-z:not(#piece) {
     }
 }
 
-@keyframes fade-in {
+/* @keyframes fade-in {
     from {
         opacity: 0;
         filter: blur(10px);
@@ -369,7 +369,7 @@ section.low-z:not(#piece) {
         opacity: 0;
         filter: blur(10px);
     }
-}
+} */
 
 #piece {
     z-index: 10;
