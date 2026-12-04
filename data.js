@@ -1,10 +1,6 @@
 let musicCategories = [
     {
-        name: "Large Ensemble",
-        id: "large"
-    },
-    {
-        name: "Chamber/Small Ensemble",
+        name: "Chamber/Orchestral",
         id: "chamber"
     },
     {
@@ -197,7 +193,7 @@ let musicData = [
         instr: "Orchestra",
         time: 3,
         year: 2026,
-        cat: "large"
+        cat: "chamber"
     }
 ]
 
